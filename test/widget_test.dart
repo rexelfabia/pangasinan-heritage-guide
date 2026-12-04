@@ -57,7 +57,10 @@ void main() {
   testWidgets('Category chip shows only that category', (tester) async {
     await pumpApp(tester);
 
-    await tester.tap(find.widgetWithText(FilterChip, 'Religious'));
+    final religiousChip = find.widgetWithText(FilterChip, 'Religious');
+    await tester.ensureVisible(religiousChip);
+    await tester.pumpAndSettle();
+    await tester.tap(religiousChip);
     await tester.pumpAndSettle();
 
     expect(find.text('Showing 2 of 10 heritage sites'), findsOneWidget);
