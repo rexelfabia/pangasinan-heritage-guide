@@ -1,0 +1,8 @@
+# Static analysis settings. Run `flutter analyze` to check the code.
+# Uses Flutter's recommended lint rules.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**

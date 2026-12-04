@@ -1,0 +1,49 @@
+# Builds the Android APK on GitHub's servers every time you push to main.
+# Download it from: Actions tab -> latest "Build Android APK" run -> Artifacts.
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Set up Flutter 3.50.1
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Check code (flutter analyze)
+        run: flutter analyze --no-fatal-infos
+
+      - name: Run widget tests
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Rename APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk pangasinan-heritage-guide.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: pangasinan-heritage-guide-apk
+          path: pangasinan-heritage-guide.apk

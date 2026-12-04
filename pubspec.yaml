@@ -1,0 +1,30 @@
+name: pangasinan_heritage_guide
+description: "Pangasinan Heritage Guide: a mobile guide to the heritage sites of Pangasinan."
+# Prevents accidental publishing to pub.dev.
+publish_to: 'none'
+
+# version: <versionName>+<versionCode> used for the Android APK.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Material Design widgets (moved out of the Flutter SDK into this package in Flutter 3.47).
+  material_ui: ^1.1.0
+  # Saves favorite sites on the device.
+  shared_preferences: ^2.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Pictures of the heritage sites and the app logo.
+  assets:
+    - assets/images/
